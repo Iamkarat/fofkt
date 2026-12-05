@@ -81,130 +81,51 @@
             font-weight: 700;
         }
 
-        /* Две половины сразу под превью */
-        .split {
-            display: flex;
-            flex: 1.05 1 38vh;
+        /* Большой чёрный блок: видео по центру, ссылки по бокам */
+        .stage {
+            flex: 1;
             min-height: 0;
-        }
-
-        /* Левый белый блок */
-        .left-block {
-            width: 50%;
-            background-color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* Правый блок с GIF фоном */
-        .right-block {
-            width: 50%;
             background-color: #000000;
-            background-image: url('images/right-background.gif');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
             display: flex;
-            justify-content: center;
             align-items: center;
-            position: relative;
+            justify-content: center;
+            gap: 5vw;
+            padding: 4vh 5vw;
         }
 
-        /* Текстовая ссылка вместо правого квадрата */
-        .right-block .text-link {
-            position: absolute;
-            left: 4vw;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 2;
-            max-width: 80%;
-            color: #ffffff;
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            font-weight: 700;
-            font-size: max(20px, 2.6vw);
-            line-height: 1.05;
-            letter-spacing: -0.01em;
-            text-decoration: none;
-            transition: opacity 0.2s ease;
-        }
-
-        .right-block .text-link:hover {
-            opacity: 0.7;
-        }
-
-        /* Затемнение фона */
-        .right-block::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.3);
-            z-index: 1;
-        }
-
-        /* Контейнер для GIF */
-        .gif-box {
-            width: min(22vw, 58%);
+        .stage video {
+            width: min(28vw, 36vh);
             height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .side-link {
+            display: block;
+            width: min(18vw, 32vh);
             aspect-ratio: 1;
-            max-height: 72%;
-            background-color: #ffffff;
             overflow: hidden;
-            transition: transform 0.3s ease;
-            position: relative;
-            z-index: 2;
+            flex-shrink: 0;
+            text-decoration: none;
+            transition: opacity 0.2s ease, transform 0.3s ease;
         }
 
-        /* Анимация плавания для обоих квадратов */
-        .left-block .gif-box,
-        .right-block .gif-box {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        /* Эффект при наведении (приостанавливает плавание) */
-        .left-block .gif-box:hover,
-        .right-block .gif-box:hover {
-            transform: scale(1.05);
-            cursor: pointer;
-            animation-play-state: paused;
-        }
-
-        .gif-box img {
+        .side-link img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
 
-        .gif-link {
-            text-decoration: none;
-        }
-
-        /* Ключевые кадры анимации плавания */
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            25% {
-                transform: translateY(-20px) rotate(1deg);
-            }
-            50% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            75% {
-                transform: translateY(-15px) rotate(-1deg);
-            }
+        .side-link:hover {
+            opacity: 0.75;
+            transform: scale(1.04);
         }
 
         /* Адаптивность для маленьких экранов */
         @media (max-width: 768px) {
-            .split {
-                flex-direction: column;
-            }
-
             .profile-header {
                 height: 170px;
                 gap: 16px;
@@ -222,11 +143,6 @@
             .profile-info .profile-name {
                 font-size: 22px;
             }
-            
-            .left-block, .right-block {
-                width: 100%;
-                height: 50vh;
-            }
         }
 
         /* Мобильная адаптация */
@@ -237,56 +153,29 @@
         }
 
         @media (max-width: 768px) {
-            .left-block, .right-block {
-                height: 46vh;
-            }
-
-            .gif-box {
-                width: min(300px, 62vw, 34vh);
-                height: auto;
-                aspect-ratio: 1;
-            }
-        }
-
-        /* Превью видео по центру, чёрный фон по бокам */
-        .intro {
-            flex: 1 1 auto;
-            min-height: 0;
-            background-color: #000000;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .intro video {
-            width: auto;
-            height: 78%;
-            max-width: 68%;
-            aspect-ratio: 16 / 9;
-            object-fit: contain;
-            display: block;
-        }
-
-        @media (max-width: 768px) {
             .page {
                 height: auto;
                 min-height: 100dvh;
                 overflow: visible;
             }
 
-            .intro {
-                flex: none;
-                height: 46vh;
+            .stage {
+                flex-wrap: wrap;
+                align-content: center;
+                min-height: calc(100dvh - 170px);
+                padding: 28px 20px 48px;
+                gap: 22px 28px;
             }
 
-            .intro video {
-                height: auto;
-                width: min(84vw, calc(40vh * 16 / 9));
+            .stage video {
+                order: -1;
+                flex-basis: 100%;
+                width: min(62vw, 240px);
+                margin: 0 auto;
             }
 
-            .split {
-                flex: none;
+            .side-link {
+                width: min(34vw, 148px);
             }
         }
     </style>
@@ -305,28 +194,16 @@
         </div>
     </header>
 
-    <!-- Превью по центру на чёрном -->
-    <section class="intro">
-        <video id="introVideo" muted playsinline autoplay loop preload="auto" poster="video/intro-poster.jpg"></video>
-    </section>
-
-    <div class="split">
-
-    <!-- Левый белый блок с GIF -->
-    <div class="left-block">
-        <a class='gif-link' href='page-left'>
-            <div class="gif-box">
-                <img src="images/left-image.gif" alt="Left GIF">
-            </div>
+    <!-- Большой чёрный блок: ссылки по бокам, видео меньше по центру -->
+    <section class="stage">
+        <a class="side-link" href="page-left">
+            <img src="images/left-image.gif" alt="">
         </a>
-    </div>
-
-    <!-- Правый блок с GIF фоном и плавающим квадратом -->
-    <div class="right-block">
-        <a class='text-link' href='page-right'>FRAGMENTED PERSONALITY 0.1</a>
-    </div>
-
-    </div>
+        <video id="introVideo" muted playsinline autoplay loop preload="auto" poster="video/intro-poster.jpg"></video>
+        <a class="side-link" href="page-right">
+            <img src="images/right-background.gif" alt="FRAGMENTED PERSONALITY 0.1">
+        </a>
+    </section>
 
     </div>
 
